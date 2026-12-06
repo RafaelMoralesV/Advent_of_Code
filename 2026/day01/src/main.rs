@@ -27,7 +27,16 @@ impl AoC for MainState {
     }
 
     fn puzzle_two(&mut self) -> u64 {
-        todo!()
+        let mut map = HashMap::new();
+        for id in self.ids.iter() {
+            let entry: &mut usize = map.entry(id).or_default();
+            *entry = *entry + 1;
+        }
+
+        let mut ids: Vec<_> = map.into_iter().map(|(id, freq)| (id, freq)).collect();
+        ids.sort_by(|a, b| a.1.cmp(&b.1));
+
+        ids[..3].iter().fold(1, |acc, v| v.0 * acc)
     }
 }
 
@@ -61,6 +70,6 @@ mod test {
 
         let mut state = MainState::parse(input);
 
-        assert_eq!(6, state.puzzle_two());
+        assert_eq!(193050, state.puzzle_two());
     }
 }
