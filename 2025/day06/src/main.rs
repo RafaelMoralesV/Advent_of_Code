@@ -1,4 +1,7 @@
-use std::collections::{HashMap, HashSet};
+use std::{
+    collections::{HashMap, HashSet},
+    unreachable,
+};
 
 use aoc::AoC;
 
@@ -55,6 +58,13 @@ impl AoC for MainState {
                 curr_index = curr_index + 1;
             });
         });
+
+        numbers.clear();
+        for line in input.lines() {
+            for (i, c) in line.char_indices().rev() {
+                // ...
+            }
+        }
 
         Self { problems }
     }
@@ -115,6 +125,6 @@ mod test {
 
         let mut state = MainState::parse(input);
 
-        assert_eq!(14, state.puzzle_two());
+        assert_eq!(3263827, state.puzzle_two());
     }
 }
